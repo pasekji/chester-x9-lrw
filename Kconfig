@@ -1,0 +1,21 @@
+menu "Application"
+
+config APP_REPORT_INTERVAL
+	int "Status report interval [s]"
+	range 30 86400
+	default 600
+	help
+	  Period of the status uplink. In LoRaWAN class A the network can
+	  deliver a downlink only right after an uplink, so this interval is
+	  also the worst-case delay of a downlink command.
+
+config APP_PULSE_MAX_DURATION
+	int "Maximum pulse duration [s]"
+	range 1 2592000
+	default 86400
+	help
+	  Pulse commands with a longer duration are rejected.
+
+endmenu
+
+source "Kconfig.zephyr"
